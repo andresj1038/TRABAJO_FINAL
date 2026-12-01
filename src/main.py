@@ -1,15 +1,12 @@
 # PET-VOZ - Menu principal
 # Proyecto de Algoritmia y Programacion
-
 from validaciones import (
     TIPOS, DOCUMENTOS, TELEFONOS, CANALES, MASCOTAS, CAMPUS,
     validar_nombre, validar_documento, validar_telefono,
     validar_correo, validar_direccion, validar_asunto,
-    validar_descripcion, fecha_valida, fecha_maxima
-)
+    validar_descripcion, fecha_valida, fecha_maxima)
 from archivos import preparar_archivos, guardar, buscar, actualizar, todos
 from reportes import imprimir_radicado, estadisticas
-
 
 def pedir_dato(mensaje, funcion):
     while True:
@@ -17,7 +14,6 @@ def pedir_dato(mensaje, funcion):
         if funcion(dato):
             return dato
         print("Dato incorrecto. Intente nuevamente.")
-
 
 def elegir(titulo, opciones):
     while True:
@@ -31,14 +27,12 @@ def elegir(titulo, opciones):
                 return opciones[numero - 1]
         print("Opcion no valida.")
 
-
 def pedir_fecha(mensaje):
     while True:
         fecha = input(mensaje).strip()
         if fecha_valida(fecha):
             return fecha
         print("Fecha no valida. Use AAAA-MM-DD y no una fecha futura.")
-
 
 def pedir_numero():
     while True:
@@ -47,18 +41,17 @@ def pedir_numero():
             return numero
         print("Escriba un numero positivo.")
 
-
 def registrar():
     print("\n--- REGISTRAR PQRS ---")
     tipo = elegir("Tipo de solicitud:", TIPOS)
-    nombre = pedir_dato("Nombre completo: ", validar_nombre)
+    nombre = pedir_dato("Nombre completo(sin caracteres especiales): ", validar_nombre)
     tipo_documento = elegir("Tipo de documento:", DOCUMENTOS)
-    numero_documento = pedir_dato("Numero de documento: ", validar_documento)
+    numero_documento = pedir_dato("Numero de documento(mayo a 3 digitos): ", validar_documento)
     tipo_telefono = elegir("Tipo de telefono:", TELEFONOS)
     telefono = pedir_dato("Telefono (10 digitos): ", validar_telefono)
-    correo = pedir_dato("Correo electronico: ", validar_correo)
+    correo = pedir_dato("Correo electronico (de forma usuario@dominio.com): ", validar_correo)
     direccion = pedir_dato("Direccion (Enter si no tiene): ", validar_direccion)
-    fecha = pedir_fecha("Fecha de radicacion (AAAA-MM-DD): ")
+    fecha = pedir_fecha("Fecha de radicacion ( de esta manera-> AAAA-MM-DD): ")
     limite = fecha_maxima(fecha)
     if limite == None:
         print("No es posible calcular la fecha maxima.")
@@ -86,15 +79,13 @@ def registrar():
         "campus_relacionado": campus,
         "fecha_maxima_respuesta": limite,
         "estado_peticion": "Registrada",
-        "fecha_solucion": ""
-    }
+        "fecha_solucion": ""}
     numero = guardar(registro)
     if numero == None:
         print("No se pudo guardar la solicitud.")
         return
     print("\nSolicitud registrada:", tipo, "#", numero)
     print("Comprobante TXT:", imprimir_radicado(registro))
-
 
 def consultar():
     print("\n--- CONSULTAR PQRS ---")
@@ -110,7 +101,6 @@ def consultar():
     print("Estado:", registro["estado_peticion"])
     print("Fecha maxima:", registro["fecha_maxima_respuesta"])
     print("Comprobante TXT:", imprimir_radicado(registro))
-
 
 def cambiar_estado():
     print("\n--- CAMBIAR ESTADO ---")
@@ -148,7 +138,6 @@ def cambiar_estado():
     else:
         print("No fue posible actualizar.")
 
-
 def menu():
     preparar_archivos()
     opcion = ""
@@ -174,6 +163,4 @@ def menu():
             print("Gracias por utilizar Pet-Voz.")
         else:
             print("Opcion incorrecta.")
-
-
 menu()
