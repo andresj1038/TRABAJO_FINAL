@@ -1,22 +1,17 @@
 # PET-VOZ - Comprobantes y estadisticas
-
 import os
 from datetime import date
 from validaciones import TIPOS, MASCOTAS, ESTADOS, convertir_fecha
-
 CARPETA_SRC = os.path.dirname(os.path.abspath(__file__))
 CARPETA_PROYECTO = os.path.dirname(CARPETA_SRC)
 CARPETA_COMPROBANTES = os.path.join(CARPETA_PROYECTO, "data", "comprobantes")
 ANCHO = 120
 
-
 def linea_marco():
     return "+" + "-" * (ANCHO - 2) + "+"
 
-
 def linea_texto(texto):
     return "| " + texto.ljust(ANCHO - 4) + " |"
-
 
 def agregar_campo(lineas, titulo, valor):
     texto = titulo + ": " + str(valor)
@@ -25,7 +20,6 @@ def agregar_campo(lineas, titulo, valor):
         lineas.append(linea_texto(texto[:ANCHO - 4]))
         texto = texto[ANCHO - 4:]
     lineas.append(linea_texto(texto))
-
 
 def hacer_comprobante(registro):
     lineas = [linea_marco()]
@@ -53,7 +47,6 @@ def hacer_comprobante(registro):
     lineas.append(linea_marco())
     return "\n".join(lineas) + "\n"
 
-
 def imprimir_radicado(registro):
     if not os.path.exists(CARPETA_COMPROBANTES):
         os.mkdir(CARPETA_COMPROBANTES)
@@ -64,7 +57,6 @@ def imprimir_radicado(registro):
     archivo.write(hacer_comprobante(registro))
     archivo.close()
     return destino
-
 
 def estadisticas(registros):
     print("\n========== ESTADISTICAS PET-VOZ ==========")
