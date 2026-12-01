@@ -1,6 +1,4 @@
 # PET-VOZ - Funciones para revisar los datos
-# Se usan funciones, if, for, listas y cadenas.
-
 from datetime import date, timedelta
 
 TIPOS = ["Petición", "Queja", "Reclamo", "Sugerencia"]
@@ -19,9 +17,7 @@ CAMPUS = [
     "Campus Medellín - Antigua Escuela de Derecho",
     "Campus Medellín - Edificio Antioquia",
     "Campus Medellín - Casas Patrimoniales",
-    "Campus Medellín - Edificio de Extensión"
-]
-
+    "Campus Medellín - Edificio de Extensión"]
 
 def validar_nombre(nombre):
     nombre = nombre.strip()
@@ -32,14 +28,11 @@ def validar_nombre(nombre):
             return False
     return True
 
-
 def validar_documento(numero):
     return numero.isdigit() and 3 <= len(numero) <= 15
 
-
 def validar_telefono(numero):
     return numero.isdigit() and len(numero) == 10
-
 
 def validar_correo(correo):
     if len(correo) == 0 or len(correo) > 254:
@@ -69,7 +62,6 @@ def validar_correo(correo):
         return False
     return True
 
-
 def validar_direccion(direccion):
     direccion = direccion.strip()
     if direccion == "":
@@ -81,7 +73,6 @@ def validar_direccion(direccion):
             return False
     return True
 
-
 def validar_asunto(asunto):
     asunto = asunto.strip()
     if len(asunto) < 5 or len(asunto) > 150:
@@ -91,10 +82,8 @@ def validar_asunto(asunto):
             return False
     return True
 
-
 def validar_descripcion(descripcion):
     return 20 <= len(descripcion.strip()) <= 2000
-
 
 def fecha_valida(fecha):
     # Revisamos el formato antes de convertir a numeros.
@@ -122,12 +111,10 @@ def fecha_valida(fecha):
         return False
     return True
 
-
 def convertir_fecha(fecha):
     if not fecha_valida(fecha):
         return None
     return date(int(fecha[:4]), int(fecha[5:7]), int(fecha[8:]))
-
 
 def fecha_maxima(fecha):
     inicio = convertir_fecha(fecha)
@@ -137,7 +124,6 @@ def fecha_maxima(fecha):
         return None
     limite = inicio + timedelta(days=30)
     return str(limite)
-
 
 def cambio_permitido(actual, nuevo):
     if actual == "Registrada" and nuevo == "En proceso":
